@@ -115,6 +115,10 @@ With `NODE_ENV=production` Express serves `client/dist` as well as the API, so e
 
 Before going live: use strong secrets (the server checks this), a managed MongoDB with auth enabled, and HTTPS.
 
+### Netlify frontend
+
+The root `netlify.toml` builds and publishes `client/dist` and routes direct visits to React Router pages such as `/login` and `/register` through `index.html`. The static deploy does not run the Express API. For this split deployment, the frontend needs `VITE_API_URL` set to the deployed API's HTTPS URL, including `/api`, and the API needs the cross-origin settings described above.
+
 ### Upgrading an existing database
 
 Refresh tokens changed shape (hash, created, rotated). Run `npm run migrate:tokens` in `server/` once; it clears stored refresh tokens, so every user signs in again. New attempts store `snapshot`, `draft` and `draftAt`, and quizzes gain `maxAttempts`; old documents keep working without a migration (running attempts from before the upgrade are graded against the live quiz, as before). New indexes are created automatically on start-up.
